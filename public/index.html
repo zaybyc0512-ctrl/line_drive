@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LineDrive</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "/build/three.module.js"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="game-container"></div>
+    
+    <div id="ui-layer">
+        <div class="hud-panel">
+            <h2 id="player-role">Role: Loading...</h2>
+            <div id="status">HP: 100 | Lvl: 1</div>
+        </div>
+
+        <div id="mobile-controls">
+            <div id="joystick-area" class="control-area">
+                <div id="joystick-knob"></div>
+            </div>
+            <div id="action-buttons" class="control-area">
+                <div class="action-btn" id="btn-attack">ATK</div>
+                <div class="action-btn skill-btn" id="btn-skill">SKILL</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
